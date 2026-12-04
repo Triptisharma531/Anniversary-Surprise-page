@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anniversary Surprise Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3a0d1f;--bg2:#220611;--gold:#f0c978;--rose:#f7b6c2;--ink:#fff4ea;--box:#9d1d45;--box2:#c43a62;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 20%,var(--bg) 0,var(--bg2) 75%);color:var(--ink);font-family:Mukta,system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts i{position:absolute;bottom:-30px;color:var(--rose);opacity:.25;animation:up linear infinite;font-style:normal}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg)}}
+#intro{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;text-align:center;position:relative;z-index:1;transition:opacity .8s,transform .8s}
+#intro.gone{opacity:0;transform:scale(.9);pointer-events:none;position:absolute;inset:0}
+#intro p{font-size:1.15rem;color:var(--rose)}
+.gift{width:200px;height:200px;position:relative;border:0;background:none;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:12px}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.base{position:absolute;left:12px;right:12px;bottom:0;height:130px;background:linear-gradient(90deg,var(--box),var(--box2) 50%,var(--box));border-radius:6px}
+.lid{position:absolute;left:0;right:0;top:36px;height:56px;background:linear-gradient(90deg,#b0254f,#d84a74 50%,#b0254f);border-radius:8px;transform-origin:left bottom;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.rib{position:absolute;left:50%;width:36px;margin-left:-18px;background:var(--gold)}
+.base .rib{top:0;bottom:0}.lid .rib{top:0;bottom:0}
+.bow{position:absolute;left:50%;top:-30px;width:70px;height:36px;margin-left:-35px}
+.bow:before,.bow:after{content:"";position:absolute;top:0;width:34px;height:34px;border:7px solid var(--gold);border-radius:50% 50% 50% 0}
+.bow:before{left:-4px;transform:rotate(-20deg)}.bow:after{right:-4px;transform:scaleX(-1) rotate(-20deg)}
+.gift.open{animation:none}.gift.open .lid{transform:rotate(-70deg) translate(-26px,-30px)}
+#main{display:none;position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 20px 60px;text-align:center}
+#main.show{display:block;animation:rise 1.2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
+h1{font-size:clamp(2.6rem,10vw,4.6rem);line-height:1.05;color:var(--gold);font-weight:700}
+.sub{margin-top:10px;font-size:1.3rem;font-style:italic}
+.names{margin-top:6px;color:var(--rose);letter-spacing:.04em}
+.photos{display:flex;justify-content:center;gap:18px;margin:36px 0;flex-wrap:wrap}
+.pol{background:#fff8ef;padding:10px 10px 34px;width:min(300px,78vw);border-radius:4px;box-shadow:0 14px 40px #0009}
+.pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 25%;border-radius:2px}
+.pol:nth-child(1){transform:rotate(-3deg)}.pol:nth-child(2){transform:rotate(2.5deg)}
+.msg{max-width:30rem;margin:0 auto;font-size:1.2rem;line-height:1.85}
+.msg p+p{margin-top:1em}
+.sign{margin-top:32px;font-size:1.7rem;color:var(--gold);font-style:italic}
+.mute{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:10;background:#0006;color:var(--ink);border:1px solid #fff3;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;display:none}
+.mute:focus-visible{outline:2px solid var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<button class="mute" id="mute" aria-label="Music on/off">🔊 Music</button>
+
+<section id="intro">
+  <p>A little surprise for Di and Jiju</p>
+  <button class="gift" id="gift" aria-label="Open the gift box"><div class="base"><div class="rib"></div></div><div class="lid"><div class="rib"></div><div class="bow"></div></div></button>
+  <p class="serif" style="font-size:1.5rem;color:var(--gold)">Tap the gift box</p>
+</section>
+
+<main id="main">
+  <h1>Happy Anniversary,<br>Di &amp; Jiju</h1>
+  <div class="sub serif">Wishing you a lifetime of love</div>
+  <div class="names">with all our love</div>
+  <div class="photos">
+    <div class="pol"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgMTIwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGExYzQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjM2EwZDFmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSIxMjAwIiBmaWxsPSJ1cmwoI2cpIi8+PGcgZmlsbD0iI2ZmZjRlYSIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSIzMzAiIGN5PSI0NzAiIHI9IjgwIi8+PHJlY3QgeD0iMjMwIiB5PSI1NzAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNDIwIiByeD0iOTAiLz48Y2lyY2xlIGN4PSI1NzAiIGN5PSI0NDAiIHI9Ijg2Ii8+PHJlY3QgeD0iNDYwIiB5PSI1NDUiIHdpZHRoPSIyMjAiIGhlaWdodD0iNDQ1IiByeD0iOTUiLz48L2c+PHBhdGggZD0iTTQ1MCAzMzBjLTMwLTQ1LTk1LTEwLTYwIDQwbDYwIDU1IDYwLTU1YzM1LTUwLTMwLTg1LTYwLTQweiIgZmlsbD0iI2YwYzk3OCIvPjx0ZXh0IHg9IjQ1MCIgeT0iMTA5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDYiIGZpbGw9IiNmZmY0ZWEiIG9wYWNpdHk9Ii45Ij5EdW1teSBwaG90bzwvdGV4dD48L3N2Zz4=" alt="Dummy photo of a couple"></div>
+    <div class="pol"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgMTIwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjAzMDVlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjIwNjExIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSIxMjAwIiBmaWxsPSJ1cmwoI2cpIi8+PGcgZmlsbD0iI2ZmZjRlYSIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSIzNjAiIGN5PSI1MjAiIHI9IjYyIi8+PHJlY3QgeD0iMjkwIiB5PSI1OTUiIHdpZHRoPSIxNDAiIGhlaWdodD0iMzgwIiByeD0iNjUiLz48Y2lyY2xlIGN4PSI1NDAiIGN5PSI1MDUiIHI9IjY2Ii8+PHJlY3QgeD0iNDY1IiB5PSI1ODUiIHdpZHRoPSIxNTAiIGhlaWdodD0iMzkwIiByeD0iNjgiLz48L2c+PHBhdGggZD0iTTQ1MCAzODBjLTI0LTM2LTc2LTgtNDggMzJsNDggNDQgNDgtNDRjMjgtNDAtMjQtNjgtNDgtMzJ6IiBmaWxsPSIjZjBjOTc4Ii8+PHRleHQgeD0iNDUwIiB5PSIxMDkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI0NiIgZmlsbD0iI2ZmZjRlYSIgb3BhY2l0eT0iLjkiPkR1bW15IHBob3RvPC90ZXh0Pjwvc3ZnPg==" alt="Dummy photo of a couple together"></div>
+  </div>
+  <div class="msg">
+    <p>Happy Anniversary, Di and Jiju!</p>
+    <p>Seeing the two of you together shows how beautiful love can be. Your smiles, the way you care for each other, and the bond you share make your relationship truly special.</p>
+    <p>May your life always be filled with love, laughter and happiness. Wishing you a lifetime of togetherness.</p>
+  </div>
+  <div class="sign">With love, Tripti Sharma</div>
+</main>
+
+<script>
+const gift=document.getElementById('gift'),intro=document.getElementById('intro'),main=document.getElementById('main'),mute=document.getElementById('mute');
+const hs=document.getElementById('hearts');
+for(let i=0;i<18;i++){const e=document.createElement('i');e.textContent='♥';e.style.left=Math.random()*100+'%';e.style.fontSize=(12+Math.random()*22)+'px';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*14)+'s';hs.appendChild(e)}
+/* confetti */
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let P=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function burst(){const cols=['#f0c978','#f7b6c2','#c43a62','#fff4ea','#ffd9a0'];
+ for(let k=0;k<160;k++){const side=k%2?1:-1;P.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()*9+2)*(Math.random()<.5?-1:1),vy:-(Math.random()*14+6),w:6+Math.random()*6,h:4+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[k%5]})}
+ if(!run){run=true;tick()}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+ P=P.filter(p=>p.y<cv.height+20);if(P.length)requestAnimationFrame(tick);else run=false}
+/* music: original melody generated with the Web Audio API (no audio files, no copyright) */
+let ac,on=true,timer;
+const N={C3:130.8,F3:174.6,G3:196,A3:220,C5:523.3,D5:587.3,E5:659.3,G5:784};
+const mel=['E5','D5','C5','D5','E5','E5','E5',0,'D5','D5','D5',0,'E5','G5','G5',0,'E5','D5','C5','D5','E5','E5','E5','C5','D5','D5','E5','D5','C5',0,0,0];
+const bass=['C3','C3','A3','A3','F3','F3','G3','G3'];
+function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function play(){if(!on)return;const t=ac.currentTime+.05,b=.42;
+ mel.forEach((n,i)=>{if(n)tone(N[n],t+i*b,b*1.8,.09,'triangle')});
+ for(let i=0;i<8;i++){const n=N[bass[i]];tone(n,t+i*b*4,b*3.5,.07,'sine');tone(n*2,t+i*b*4+b,b*2,.03,'sine')}
+ timer=setTimeout(play,mel.length*b*1000)}
+function startMusic(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();play()}catch(e){}}
+mute.onclick=()=>{on=!on;mute.textContent=on?'🔊 Music':'🔇 Music';clearTimeout(timer);if(on){startMusic()}else{ac&&ac.suspend()}};
+gift.onclick=()=>{if(gift.classList.contains('open'))return;gift.classList.add('open');startMusic();setTimeout(burst,450);
+ setTimeout(()=>{intro.classList.add('gone');main.classList.add('show');mute.style.display='block';burst();setTimeout(burst,900)},1500)};
+</script></body></html>
